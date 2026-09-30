@@ -24,6 +24,13 @@ Turn on **Settings → Appearance → Render math** (per device) to render LaTeX
 - Currency like `$5 and $10` stays plain text; use `\$` to escape other literal dollar signs.
 - Copying a formula or exporting a table preserves the raw TeX. The composer and sent prompts do not typeset math.
 
+## Borderless fullscreen on macOS
+
+In the Mac desktop app, enable **Settings → Appearance → Borderless fullscreen** to fill the
+screen and hide the menu bar without moving to a separate desktop. The preference is saved
+on this device and applied when the app opens. Turn it off to restore the window, or use
+**Control+Command+F** to leave and re-enter borderless fullscreen while keeping the preference.
+
 ## Motion
 
 Sidebars, the right panel, and the terminal drawer open immediately by default. Adjust **Settings → Appearance → Panel animations** (0–400 ms) to enable transitions, unless OS reduced motion is enabled.

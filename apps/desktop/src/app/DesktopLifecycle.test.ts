@@ -108,6 +108,8 @@ function layerDesktopWindow(
     revealThreadPopout: () => Effect.void,
     threadPopout: () => Effect.succeedNone,
     runMainContentsCommand: () => Effect.void,
+    setBorderlessFullscreen: () => Effect.void,
+    toggleFullscreen: Effect.void,
     syncAppearance: Effect.void,
   });
 }

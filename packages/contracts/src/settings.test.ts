@@ -403,3 +403,13 @@ it.each(["chatgpt", "openai"])(
     expect(settings.speechCorrectionWord).toBe("correct");
   },
 );
+
+describe("borderless fullscreen setting", () => {
+  it("defaults existing installations to windowed mode", () => {
+    expect(decodeClientSettings({}).borderlessFullscreen).toBe(false);
+  });
+  it("persists the preference", () => {
+    const settings = decodeClientSettings({ borderlessFullscreen: true });
+    expect(encodeClientSettings(settings).borderlessFullscreen).toBe(true);
+  });
+});

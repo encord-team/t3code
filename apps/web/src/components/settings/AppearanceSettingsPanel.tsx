@@ -1,3 +1,5 @@
+import { isElectron } from "../../env";
+import { isMacPlatform } from "../../lib/utils";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
@@ -176,6 +178,21 @@ export function AppearanceSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection id="appearance-interface" title={gt`Interface`}>
+        {isElectron && isMacPlatform(navigator.platform) ? (
+          <SettingsRow
+            {...searchableSetting("borderless-fullscreen")}
+            description={gt`Fill the screen and hide the Mac menu bar on the current desktop.`}
+            control={
+              <Switch
+                checked={settings.borderlessFullscreen}
+                onCheckedChange={(checked) =>
+                  updateSettings({ borderlessFullscreen: Boolean(checked) })
+                }
+                aria-label={gt`Borderless fullscreen`}
+              />
+            }
+          />
+        ) : null}
         <SettingsRow
           {...searchableSetting("setting-appearance-contrast")}
           description={gt`Adjust the contrast of colors and borders across the interface.`}

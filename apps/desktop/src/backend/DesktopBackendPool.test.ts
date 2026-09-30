@@ -237,6 +237,8 @@ function layerPool(
           threadPopout: () => Effect.succeedNone,
           runMainContentsCommand:
             options.onMainContentsCommand ?? (() => Effect.die("unexpected main contents command")),
+          setBorderlessFullscreen: () => Effect.void,
+          toggleFullscreen: Effect.void,
           syncAppearance: Effect.void,
         } satisfies DesktopWindow.DesktopWindow["Service"]),
       ),

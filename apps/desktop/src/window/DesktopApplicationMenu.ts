@@ -441,7 +441,20 @@ export const make = Effect.gen(function* () {
             click: zoomClick("out"),
           },
           { type: "separator" },
-          { role: "togglefullscreen", label: m(msg("Toggle Full Screen")) },
+          environment.platform === "darwin"
+            ? {
+                label: m(msg("Toggle Full Screen")),
+                accelerator: "Control+Command+F",
+                click: () =>
+                  runMenuEffect(
+                    "toggle-fullscreen",
+                    Effect.flatMap(
+                      DesktopWindow.DesktopWindow,
+                      (window) => window.toggleFullscreen,
+                    ),
+                  ),
+              }
+            : { role: "togglefullscreen", label: m(msg("Toggle Full Screen")) },
         ],
       },
       {

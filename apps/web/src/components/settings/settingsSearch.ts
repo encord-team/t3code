@@ -386,6 +386,14 @@ const SETTINGS_SEARCH_ITEMS = [
     targetId: "appearance",
   },
   {
+    id: "borderless-fullscreen",
+    title: msg("Borderless fullscreen"),
+    to: "/settings/appearance",
+    searchTerms: [msg("mac macos window menu bar simple fullscreen desktop animation")],
+    desktopOnly: true,
+    macOnly: true,
+  },
+  {
     // Prefixed because the slider control already owns the `appearance-contrast` id.
     id: "setting-appearance-contrast",
     title: msg("Contrast"),
