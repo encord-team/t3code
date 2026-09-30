@@ -219,6 +219,8 @@ function layerPool(
           zoomMain: () => Effect.die("unexpected zoom"),
           runMainContentsCommand:
             options.onMainContentsCommand ?? (() => Effect.die("unexpected main contents command")),
+          setBorderlessFullscreen: () => Effect.void,
+          toggleFullscreen: Effect.void,
           syncAppearance: Effect.void,
         } satisfies DesktopWindow.DesktopWindow["Service"]),
       ),
