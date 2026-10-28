@@ -711,4 +711,3 @@ describe("getWindowFullscreenState", () => {
     );
   });
 });
-

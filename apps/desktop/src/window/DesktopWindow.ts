@@ -1353,7 +1353,7 @@ export const make = Effect.gen(function* () {
       if (!enabled) syncMacosWindowButtons(window.value);
     }),
     toggleFullscreen: Effect.gen(function* () {
-      const window = yield* focusedMainWindow;
+      const window = yield* electronWindow.focusedMainOrFirst.pipe(Effect.flatMap(withoutSplash));
       if (Option.isNone(window) || window.value.isDestroyed()) return;
       if (environment.platform === "darwin") {
         const settings = yield* clientSettings.get.pipe(Effect.catch(() => Effect.succeedNone));
