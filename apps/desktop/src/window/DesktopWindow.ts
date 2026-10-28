@@ -1604,9 +1604,11 @@ export const make = Effect.gen(function* () {
       if (!enabled) syncMacosWindowButtons(window.value);
     }),
     toggleFullscreen: Effect.gen(function* () {
-      const window = yield* focusedMainWindow;
+      const window = yield* electronWindow.focusedMainOrFirst.pipe(Effect.flatMap(withoutSplash));
       if (Option.isNone(window) || window.value.isDestroyed()) return;
-      if (environment.platform === "darwin") {
+      const main = yield* currentMainWindow;
+      // Pop-out windows have no borderless layout state, so they use native fullscreen.
+      if (environment.platform === "darwin" && Option.isSome(main) && main.value === window.value) {
         const settings = yield* clientSettings.get.pipe(Effect.catch(() => Effect.succeedNone));
         if (
           window.value.isSimpleFullScreen() ||

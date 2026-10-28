@@ -3,6 +3,7 @@ import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Layer from "effect/Layer";
+import * as ElectronApp from "../../electron/ElectronApp.ts";
 import * as DesktopClientSettings from "../../settings/DesktopClientSettings.ts";
 import * as DesktopSnapShot from "../../snapShot/DesktopSnapShot.ts";
 import * as DesktopWindow from "../../window/DesktopWindow.ts";
@@ -29,6 +30,7 @@ describe("desktop borderless fullscreen preference", () => {
           }),
       }),
       Layer.mock(DesktopSnapShot.DesktopSnapShot)({ configure: () => Effect.void }),
+      Layer.mock(ElectronApp.ElectronApp)({ preferredSystemLanguages: Effect.succeed(["en"]) }),
     );
     return Effect.gen(function* () {
       yield* setClientSettings.handler({ ...saved, borderlessFullscreen: true });

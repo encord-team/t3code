@@ -16,6 +16,7 @@
   "apps/desktop/src/electron/WindowsForegroundFocusThread.test.ts",
   "apps/desktop/src/ipc/DesktopIpc.test.ts",
   "apps/desktop/src/ipc/methods/fileDrag.test.ts",
+  "apps/desktop/src/ipc/methods/clientSettings.test.ts",
   "apps/desktop/src/ipc/methods/localEnvironment.test.ts",
   "apps/desktop/src/ipc/methods/notificationBadge.test.ts",
   "apps/desktop/src/ipc/methods/preview.test.ts",

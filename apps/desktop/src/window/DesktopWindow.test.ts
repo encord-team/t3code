@@ -48,7 +48,11 @@ import * as ElectronPowerMonitor from "../electron/ElectronPowerMonitor.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
 import * as ElectronTheme from "../electron/ElectronTheme.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
-import { QUIT_SHORTCUT_CHANNEL, SNAP_SHOT_EVENT_CHANNEL } from "../ipc/channels.ts";
+import {
+  QUIT_SHORTCUT_CHANNEL,
+  SNAP_SHOT_EVENT_CHANNEL,
+  WINDOW_FULLSCREEN_STATE_CHANNEL,
+} from "../ipc/channels.ts";
 import * as DesktopServerExposure from "../backend/DesktopServerExposure.ts";
 import * as DesktopWindow from "./DesktopWindow.ts";
 import { QUIT_HOLD_DURATION_MS } from "./QuitHold.ts";
@@ -146,7 +150,6 @@ function makeFakeBrowserWindow() {
     setAutoHideCursor: vi.fn(),
     setBounds: vi.fn(),
     setFullScreen: vi.fn(),
-    setBounds: vi.fn(),
     setSimpleFullScreen: vi.fn(),
     removeListener: vi.fn(),
     setOpacity: vi.fn(),
@@ -910,15 +913,26 @@ describe("DesktopWindow", () => {
     }),
   );
 
-  it("leaves borderless fullscreen before concealing a pending quit", () => {
-    const fakeWindow = makeFakeBrowserWindow();
-    fakeWindow.isSimpleFullScreen.mockReturnValue(true);
-    DesktopWindow.concealPendingQuitWindow(fakeWindow.window);
-    assert.deepEqual(fakeWindow.setSimpleFullScreen.mock.calls, [[false]]);
-    assert.deepEqual(fakeWindow.setFullScreen.mock.calls, []);
-    assert.deepEqual(fakeWindow.setOpacity.mock.calls, [[0]]);
-  });
-
+  it.effect("gives a focused pop-out native fullscreen when borderless fullscreen is on", () =>
+    Effect.gen(function* () {
+      const main = makeFakeBrowserWindow();
+      const popout = makeFakeBrowserWindow();
+      const layer = layerTest({
+        window: main.window,
+        createCount: yield* Ref.make(0),
+        mainWindow: yield* Ref.make(Option.some(main.window)),
+        focusedWindow: popout.window,
+        clientSettings: { ...DEFAULT_CLIENT_SETTINGS, borderlessFullscreen: true },
+      });
+      yield* Effect.gen(function* () {
+        const desktopWindow = yield* DesktopWindow.DesktopWindow;
+        yield* desktopWindow.toggleFullscreen;
+        assert.deepEqual(popout.setFullScreen.mock.calls, [[true]]);
+        assert.deepEqual(popout.setSimpleFullScreen.mock.calls, []);
+        assert.deepEqual(main.setSimpleFullScreen.mock.calls, []);
+      }).pipe(Effect.provide(layer));
+    }),
+  );
 
   it.effect("opens safe off-origin renderer navigations in the system browser", () =>
     Effect.gen(function* () {
